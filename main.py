@@ -4,9 +4,9 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import shutil
 import os
-from dotenv import load_dotenv
-load_dotenv()
 from rag_engine import load_pdf, load_pdf_2, ask_question, compare_documents, get_analytics
+
+os.makedirs("uploads", exist_ok=True)   # ADD THIS LINE
 
 app = FastAPI()
 app.mount("/static", StaticFiles(directory="static"), name="static")
