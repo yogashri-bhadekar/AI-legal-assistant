@@ -3,14 +3,15 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_groq import ChatGroq
 from langchain_community.embeddings import FakeEmbeddings
-
 import os
-GROQ_API_KEY = os.environ.get("GROQ_API_KEY")  
+
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 
 vector_store = None
 vector_store_2 = None
 doc_text = ""
 doc_text_2 = ""
+
 
 def extract_text(file_path):
     reader = PyPDF2.PdfReader(file_path)
@@ -18,6 +19,7 @@ def extract_text(file_path):
     for page in reader.pages:
         text += page.extract_text() or ""
     return text
+
 
 def load_pdf(file_path: str):
     global vector_store, doc_text
@@ -28,6 +30,7 @@ def load_pdf(file_path: str):
     vector_store = FAISS.from_documents(chunks, embeddings)
     return len(chunks)
 
+
 def load_pdf_2(file_path: str):
     global vector_store_2, doc_text_2
     doc_text_2 = extract_text(file_path)
@@ -36,6 +39,18 @@ def load_pdf_2(file_path: str):
     embeddings = FakeEmbeddings(size=384)
     vector_store_2 = FAISS.from_documents(chunks, embeddings)
     return len(chunks)
+
+
+def reset_doc(doc_num: int):
+    """Clear out a previously loaded document so a new one can replace it."""
+    global vector_store, vector_store_2, doc_text, doc_text_2
+    if doc_num == 1:
+        vector_store = None
+        doc_text = ""
+    elif doc_num == 2:
+        vector_store_2 = None
+        doc_text_2 = ""
+
 
 def get_analytics(model_name="llama-3.3-70b-versatile"):
     global doc_text
@@ -79,6 +94,7 @@ Return ONLY the JSON, nothing else."""
             "summary_one_line": "Analytics unavailable"
         }
 
+
 def compare_documents(question: str, model_name="llama-3.3-70b-versatile"):
     global doc_text, doc_text_2
     if not doc_text or not doc_text_2:
@@ -100,6 +116,7 @@ Question/Comparison request: {question}
 Provide a detailed comparison:"""
     response = llm.invoke(prompt)
     return {"answer": response.content, "sources": []}
+
 
 def ask_question(question: str, model_name="llama-3.3-70b-versatile"):
     global vector_store

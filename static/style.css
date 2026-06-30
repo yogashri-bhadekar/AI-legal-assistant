@@ -279,6 +279,23 @@ body {
 .doc-chunks { font-size: 0.7rem; color: #64748b; margin-top: 2px; }
 .doc-stats { margin-top: 6px; font-size: 0.7rem; color: var(--accent); padding-top: 6px; border-top: 1px solid rgba(99,102,241,0.2); }
 
+.remove-doc-btn {
+  margin-left: auto;
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.3);
+  border-radius: 6px;
+  color: #f87171;
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.remove-doc-btn:hover {
+  background: rgba(239,68,68,0.2);
+  border-color: #ef4444;
+}
+
 .quick-btns { display: flex; flex-direction: column; gap: 5px; }
 .quick-btn {
   background: rgba(255,255,255,0.04);

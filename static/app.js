@@ -86,6 +86,34 @@ async function uploadFile(file, docNum) {
   }
 }
 
+// ===== REMOVE DOCUMENT =====
+async function removeDoc(docNum) {
+  try {
+    await fetch(`/remove/${docNum}`, { method: 'POST' });
+  } catch (err) {
+    console.error(err);
+  }
+
+  const uploadAreaEl = document.getElementById(docNum === 1 ? 'uploadArea' : 'uploadArea2');
+  const statusEl = document.getElementById(docNum === 1 ? 'docStatus' : 'docStatus2');
+  const fileInputEl = document.getElementById(docNum === 1 ? 'fileInput' : 'fileInput2');
+
+  statusEl.style.display = 'none';
+  fileInputEl.value = '';
+  uploadAreaEl.querySelector('.upload-text').textContent = docNum === 1
+    ? 'Drop PDF here or click to upload'
+    : 'Upload 2nd PDF to compare';
+  uploadAreaEl.querySelector('.upload-icon').textContent = '📄';
+
+  if (docNum === 1) {
+    doc1Loaded = false;
+    document.getElementById('headerStatus').textContent = 'Upload a document to begin';
+  } else {
+    doc2Loaded = false;
+  }
+  showToast(`Document ${docNum} removed`);
+}
+
 // ===== CHAT =====
 function addMessage(role, text, isCompare = false) {
   const chatArea = document.getElementById('chatArea');
