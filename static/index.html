@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LexAI - Legal & Tax Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <!-- HOME PAGE -->
+  <div id="homePage" class="page active">
+    <nav class="home-nav">
+      <div class="nav-logo">⚖️ LexAI</div>
+      <div class="nav-links">
+        <button class="nav-btn" onclick="showPage('appPage')">Launch App</button>
+        <button class="nav-btn outline" onclick="showPage('settingsPage')">⚙️ Settings</button>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-badge">🚀 Powered by LLaMA 3 · Groq · RAG</div>
+      <h1 class="hero-title">AI Legal & Tax<br/><span class="gradient-text">Research Assistant</span></h1>
+      <p class="hero-desc">Upload any legal, tax, or compliance document and get instant AI-powered answers with source citations. Built for speed, accuracy, and simplicity.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('appPage')">⚖️ Launch LexAI</button>
+        <button class="btn-secondary" onclick="scrollToFeatures()">See Features ↓</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">RAG</div><div class="stat-label">Technology</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="stat-num">LLaMA 3</div><div class="stat-label">AI Model</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="stat-num">FAISS</div><div class="stat-label">Vector DB</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="stat-num">Fast</div><div class="stat-label">Response</div></div>
+      </div>
+    </div>
+
+    <div class="features-section" id="featuresSection">
+      <div class="section-title">Everything You Need</div>
+      <div class="section-sub">Powerful features built for legal and tax research</div>
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon">📄</div>
+          <h3>Document Upload</h3>
+          <p>Upload any PDF — legal contracts, tax documents, compliance reports — and the AI indexes it instantly.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">🔍</div>
+          <h3>Citation Search</h3>
+          <p>Every answer comes with source references showing exactly which section of the document was used.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">✅</div>
+          <h3>Compliance Check</h3>
+          <p>Generate compliance checklists and action items from any document with a single click.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">📊</div>
+          <h3>Analytics Dashboard</h3>
+          <p>Get instant analytics — word count, topics, risk score, and key entities from your document.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">💡</div>
+          <h3>Document Comparison</h3>
+          <p>Upload two documents and let AI compare them side by side with detailed differences.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">⬇️</div>
+          <h3>Export Chat</h3>
+          <p>Export your entire research session as a text file to save, share, or use the insights.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-section">
+      <div class="section-title">How It Works</div>
+      <div class="section-sub">3 simple steps to get started</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Upload Document</h3>
+          <p>Upload any legal, tax or compliance PDF document</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Ask Questions</h3>
+          <p>Type your question or use quick action buttons</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Get Answers</h3>
+          <p>Receive cited answers directly from your document</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tech-section">
+      <div class="section-title">Tech Stack</div>
+      <div class="tech-grid">
+        <div class="tech-badge">🐍 Python</div>
+        <div class="tech-badge">⚡ FastAPI</div>
+        <div class="tech-badge">🦜 LangChain</div>
+        <div class="tech-badge">🧠 LLaMA 3</div>
+        <div class="tech-badge">⚡ Groq API</div>
+        <div class="tech-badge">🗄️ FAISS</div>
+        <div class="tech-badge">📄 RAG Pipeline</div>
+        <div class="tech-badge">🌐 HTML/CSS/JS</div>
+      </div>
+    </div>
+
+    <footer class="home-footer">
+      <p>⚖️ LexAI · For research support only · Not a substitute for professional legal advice</p>
+      <p class="footer-credit">👩‍💻 Developed by Yogashri Bhadekar</p>
+      <p class="footer-contest">🏆 Indian Servers AI Model Development Contest 2026</p>
+    </footer>
+  </div>
+
+  <!-- APP PAGE -->
+  <div id="appPage" class="page">
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo">
+          <span class="logo-icon">⚖️</span>
+          <div>
+            <div class="logo-title">LexAI</div>
+            <div class="logo-sub">Legal & Tax Assistant</div>
+          </div>
+          <button class="home-icon-btn" onclick="showPage('homePage')" title="Home">🏠</button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-label">DOCUMENT 1</div>
+          <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+            <input type="file" id="fileInput" accept=".pdf" hidden />
+            <div class="upload-icon">📄</div>
+            <div class="upload-text">Drop PDF here or click to upload</div>
+            <div class="upload-hint">Supports legal, tax & compliance docs</div>
+          </div>
+          <div class="doc-status" id="docStatus" style="display:none">
+            <div class="doc-info">
+              <span class="doc-icon">✅</span>
+              <div>
+                <div class="doc-name" id="docName"></div>
+                <div class="doc-chunks" id="docChunks"></div>
+              </div>
+            </div>
+            <div class="doc-stats" id="docStats"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-label">DOCUMENT 2 (FOR COMPARISON)</div>
+          <div class="upload-area" id="uploadArea2" onclick="document.getElementById('fileInput2').click()">
+            <input type="file" id="fileInput2" accept=".pdf" hidden />
+            <div class="upload-icon">📄</div>
+            <div class="upload-text">Upload 2nd PDF to compare</div>
+            <div class="upload-hint">Upload Doc 1 first</div>
+          </div>
+          <div class="doc-status" id="docStatus2" style="display:none">
+            <div class="doc-info">
+              <span class="doc-icon">✅</span>
+              <div>
+                <div class="doc-name" id="docName2"></div>
+                <div class="doc-chunks" id="docChunks2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-label">QUICK ACTIONS</div>
+          <div class="quick-btns">
+            <button class="quick-btn" onclick="quickAsk('Summarize this document in simple terms')">📝 Summarize</button>
+            <button class="quick-btn" onclick="quickAsk('List all key sections and clauses in this document')">📋 Key Sections</button>
+            <button class="quick-btn" onclick="quickAsk('What are the compliance requirements mentioned?')">✅ Compliance</button>
+            <button class="quick-btn" onclick="quickAsk('What are the risk factors or penalties mentioned?')">⚠️ Risk Flags</button>
+            <button class="quick-btn" onclick="quickAsk('Generate a checklist of action items from this document')">☑️ Checklist</button>
+            <button class="quick-btn" onclick="quickAsk('What are the important dates or deadlines mentioned?')">📅 Deadlines</button>
+            <button class="quick-btn analytics-btn" onclick="showAnalytics()">📊 Analytics Dashboard</button>
+            <button class="quick-btn compare-btn" onclick="showCompareMode()">💡 Compare Documents</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-label">TOOLS</div>
+          <button class="export-btn" onclick="exportChat()">⬇️ Export Chat as Text</button>
+          <button class="export-btn" onclick="clearChat()">🗑️ Clear Chat</button>
+          <button class="export-btn" onclick="showPage('settingsPage')">⚙️ Settings</button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="disclaimer-badge">⚠️ Research support only. Not legal advice.</div>
+          <div class="creator-badge">👩‍💻 Developed by Yogashri Bhadekar</div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="main-header">
+          <div class="header-left">
+            <h1>Legal Research Chat</h1>
+            <div class="header-status" id="headerStatus">Upload a document to begin</div>
+          </div>
+          <div class="header-right">
+            <div class="model-badge" id="modelBadge">🤖 LLaMA 3.3 70B · Groq</div>
+          </div>
+        </div>
+
+        <!-- ANALYTICS PANEL -->
+        <div class="analytics-panel" id="analyticsPanel" style="display:none">
+          <div class="analytics-header">
+            <h3>📊 Document Analytics</h3>
+            <button onclick="hideAnalytics()">✕</button>
+          </div>
+          <div class="analytics-grid" id="analyticsGrid">
+            <div class="analytics-loading">⏳ Analyzing document...</div>
+          </div>
+        </div>
+
+        <!-- COMPARE PANEL -->
+        <div class="compare-banner" id="compareBanner" style="display:none">
+          <span>💡 Compare Mode Active — Ask anything to compare both documents</span>
+          <button onclick="hideCompareMode()">Exit Compare</button>
+        </div>
+
+        <div class="chat-area" id="chatArea">
+          <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-icon">⚖️</div>
+            <h2>Welcome to LexAI</h2>
+            <p>Upload a legal, tax, or compliance document on the left to get started.</p>
+            <div class="feature-grid">
+              <div class="feature-card">📄<br/>Document Analysis</div>
+              <div class="feature-card">🔍<br/>Citation Search</div>
+              <div class="feature-card">📊<br/>Analytics</div>
+              <div class="feature-card">💡<br/>Doc Comparison</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-area">
+          <div class="input-wrapper">
+            <textarea id="questionInput" placeholder="Ask anything about your document... (Press Enter to send)" rows="1"></textarea>
+            <button class="send-btn" onclick="askQuestion()">➤</button>
+          </div>
+          <div class="input-hint" id="inputHint">Powered by Groq · LLaMA 3 · RAG</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- SETTINGS PAGE -->
+  <div id="settingsPage" class="page">
+    <div class="settings-container">
+      <div class="settings-header">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+        <h1>⚙️ Settings</h1>
+        <div class="settings-sub">Customize your LexAI experience</div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="settings-card">
+          <div class="settings-card-title">🎨 Theme</div>
+          <div class="setting-item">
+            <label>Color Theme</label>
+            <div class="theme-options">
+              <div class="theme-opt active" data-theme="midnight" onclick="setTheme('midnight')" style="background:#080808" title="Midnight Black">✓</div>
+              <div class="theme-opt" data-theme="navy" onclick="setTheme('navy')" style="background:#0f172a" title="Dark Navy"></div>
+              <div class="theme-opt" data-theme="forest" onclick="setTheme('forest')" style="background:#0a1628" title="Deep Forest"></div>
+              <div class="theme-opt" data-theme="purple" onclick="setTheme('purple')" style="background:#1a0533" title="Deep Purple"></div>
+            </div>
+          </div>
+          <div class="setting-item">
+            <label>Accent Color</label>
+            <div class="theme-options">
+              <div class="accent-opt active" data-accent="indigo" onclick="setAccent('indigo')" style="background:#6366f1" title="Indigo">✓</div>
+              <div class="accent-opt" data-accent="blue" onclick="setAccent('blue')" style="background:#3b82f6" title="Blue"></div>
+              <div class="accent-opt" data-accent="green" onclick="setAccent('green')" style="background:#10b981" title="Green"></div>
+              <div class="accent-opt" data-accent="rose" onclick="setAccent('rose')" style="background:#f43f5e" title="Rose"></div>
+            </div>
+          </div>
+          <div class="setting-item">
+            <label>Font Size</label>
+            <div class="font-options">
+              <button class="font-btn" onclick="setFont('small')">Small</button>
+              <button class="font-btn active" onclick="setFont('medium')">Medium</button>
+              <button class="font-btn" onclick="setFont('large')">Large</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-card-title">🤖 AI Model</div>
+          <div class="setting-item">
+            <label>Select Model</label>
+            <div class="model-options">
+              <div class="model-opt active" onclick="setModel('llama-3.3-70b-versatile', this)">
+                <div class="model-name">LLaMA 3.3 70B</div>
+                <div class="model-desc">Most powerful · Best accuracy</div>
+              </div>
+              <div class="model-opt" onclick="setModel('llama-3.1-8b-instant', this)">
+                <div class="model-name">LLaMA 3.1 8B</div>
+                <div class="model-desc">Faster · Good for simple queries</div>
+              </div>
+              <div class="model-opt" onclick="setModel('mixtral-8x7b-32768', this)">
+                <div class="model-name">Mixtral 8x7B</div>
+                <div class="model-desc">Balanced · Great for long docs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-card-title">🌐 Language</div>
+          <div class="setting-item">
+            <label>Response Language</label>
+            <div class="lang-options">
+              <button class="lang-btn active" onclick="setLang('English', this)">🇬🇧 English</button>
+              <button class="lang-btn" onclick="setLang('Hindi', this)">🇮🇳 Hindi</button>
+              <button class="lang-btn" onclick="setLang('Telugu', this)">Telugu</button>
+              <button class="lang-btn" onclick="setLang('Marathi', this)">Marathi</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-card-title">ℹ️ About</div>
+          <div class="about-info">
+            <div class="about-row"><span>App</span><span>LexAI v2.0</span></div>
+            <div class="about-row"><span>Developed by</span><span>Yogashri Bhadekar</span></div>
+            <div class="about-row"><span>Backend</span><span>Python + FastAPI</span></div>
+            <div class="about-row"><span>AI Pipeline</span><span>LangChain + RAG</span></div>
+            <div class="about-row"><span>Vector DB</span><span>FAISS</span></div>
+            <div class="about-row"><span>LLM Provider</span><span>Groq API</span></div>
+            <div class="about-row"><span>Contest</span><span>Indian Servers 2026</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-save">
+        <button class="btn-primary" onclick="saveSettings()">💾 Save Settings</button>
+        <button class="btn-secondary" onclick="resetSettings()">↺ Reset to Default</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

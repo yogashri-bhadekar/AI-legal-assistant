@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-multipart
+PyPDF2
+langchain-text-splitters
+langchain-community
+langchain-groq
+faiss-cpu
+python-dotenv
